@@ -34,7 +34,7 @@ inputbar {
     children:         [ prompt, entry ];
     background-color: @bg-charcoal;
     border:           0px 0px 1px 0px;
-    border-color:     @accent-crimson;
+    border-color:     @accent-blue;
     border-radius:    2px;
     padding:          6px 10px;
     margin:           0px 0px 14px 0px;
@@ -44,7 +44,7 @@ prompt {
     /* Uses your SDDM font if installed, falls back cleanly to JetBrainsMono */
     font:             "The Last Shuriken 11";
     background-color: transparent;
-    text-color:       @accent-crimson;
+    text-color:       @accent-blue;
     padding:          4px 10px 4px 2px;
     vertical-align:   0.5;
 }
@@ -91,7 +91,7 @@ element selected {
     background-color: @bg-selection;
     text-color:       @fg-silver;
     border:           0px 0px 0px 2px;
-    border-color:     @accent-crimson;
+    border-color:     @accent-blue;
 }
 
 mode-switcher {
@@ -112,7 +112,7 @@ button {
 
 button selected {
     background-color: @bg-selection;
-    text-color:       @accent-crimson;
+    text-color:       @accent-blue;
     border:           1px;
     border-color:     @border-slate;
 }
