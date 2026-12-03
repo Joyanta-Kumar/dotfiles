@@ -171,6 +171,19 @@ end
 
 screen.connect_signal("property::geometry", set_wallpaper)
 
+local pavu_widget = wibox.widget {
+  text   = "", -- Replace with "Vol" if you don't use a Nerd Font
+  align  = "center",
+  valign = "center",
+  widget = wibox.widget.textbox
+}
+
+pavu_widget:buttons(gears.table.join(
+  awful.button({}, 1, function()
+    awful.spawn("pavucontrol")
+  end)
+))
+
 awful.screen.connect_for_each_screen(function(s)
     set_wallpaper(s)
 
@@ -228,6 +241,7 @@ awful.screen.connect_for_each_screen(function(s)
         { -- Right widgets
             layout = wibox.layout.fixed.horizontal,
             spacing = dpi(6),
+            pill_wrap(pavu_widget),
             pill_wrap(mykeyboardlayout),
             pill_wrap(wibox.widget.systray()),
             pill_wrap(mytextclock),
@@ -500,7 +514,6 @@ awful.rules.rules = {
             },
             class = {
                 "floating_terminal",
-                "pavucontrol",
                 "Arandr",
                 "Blueman-manager",
                 "Gpick",
@@ -536,6 +549,30 @@ awful.rules.rules = {
             placement = awful.placement.centered,
             floating = true,
         }
+    },
+    {
+      rule = { class = "pavucontrol" },
+      properties = {
+        floating = true,
+        width = dpi(600),
+        height = dpi(500),
+        placement = function(c)
+          awful.placement.bottom_right(c, {
+            honor_workarea = true,
+            honor_padding = true,
+            margins = dpi(12)
+          })
+        end
+      }
+    },
+    {
+      rule = { role = "GtkFileChooserDialog" },
+      properties = {
+        floating = true,
+        width = 900,
+        height = 600,
+        placement = awful.placement.centered,
+      }
     },
 }
 -- }}}
@@ -596,7 +633,7 @@ client.connect_signal("unfocus", function(c) c.border_color = beautiful.border_n
 -- }}}
 
 -- {{{ Autostart
-awful.spawn.with_shell("pgrep -x picom >/dev/null || picom")
+-- awful.spawn.with_shell("pgrep -x picom >/dev/null || picom")
 awful.spawn.with_shell("pgrep -x redshift >/dev/null || redshift")
 awful.spawn.with_shell("pgrep -x xfce-polkit >/dev/null || /usr/lib/xfce-polkit/xfce-polkit")
 awful.spawn.with_shell("pgrep -x ibus-daemon >/dev/null || ibus-daemon -drx")
